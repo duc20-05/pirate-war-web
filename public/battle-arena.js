@@ -2,7 +2,7 @@
    API: PirateArena.init(canvas) · fire(event, onImpact(target)) · heal(teamId, amount) · setHp(teamId, hp, maxHp) */
 (function () {
   const TEAMS = ['red', 'gold', 'pink'];
-  const IMG = { red: '/assets/ship-red.png', gold: '/assets/ship-yellow.png', pink: '/assets/ship-pink.png' };
+  const IMG = { red: '/ship-red.png', gold: '/ship-yellow.png', pink: '/ship-pink.png' };
   const GLOW = { red: '#ff6a5f', gold: '#ffd166', pink: '#ff8cc6' };
   const rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
