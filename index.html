@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#061a2a" />
+  <meta name="description" content="PIRATE WAR — Trận chiến hải tặc bằng tri thức." />
+  <title>PIRATE WAR — Đại chiến hải tặc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Pirata+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Pirate War home">
+      <span class="brand-mark">☠</span>
+      <span><strong>PIRATE <i>WAR</i></strong><small>TRI THỨC QUYẾT ĐỊNH ĐẠI HẢI CHIẾN</small></span>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span><span id="topStatus">CHỜ KHỞI TẠO PHÒNG</span><span class="version-pill">BUILD 0.3.2</span></div>
+  </header>
+
+  <main id="hostView" class="view hidden">
+    <section class="hero-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> CLASSROOM BATTLE ARENA</div>
+        <h1>ĐẠI CHIẾN <em>HẢI TẶC</em></h1>
+        <p class="hero-copy">Ba hạm đội. Hai mươi câu hỏi. Một đại dương tri thức.<br>Trả lời đúng để nhận vũ khí và bảo vệ con tàu của đội mình.</p>
+      </div>
+      <div class="room-stamp"><span>PHÒNG ĐẤU</span><strong id="roomCodeHero">-----</strong><small id="roomStateLabel">ĐANG TẠO PHÒNG...</small></div>
+    </section>
+
+    <section class="battle-stage" aria-label="Bảng chiến đấu ba đội">
+      <div class="stage-topline"><span>⚓ BẢN ĐỒ CHIẾN TRƯỜNG</span><span id="battleStatus">ĐANG CHUẨN BỊ HẠM ĐỘI</span></div>
+      <div class="ocean-grid"></div><div class="arena-wrap"><canvas id="arenaCanvas" aria-label="Chiến trường ba tàu"></canvas></div><div class="battle-fx-layer" id="battleFxLayer" aria-hidden="true"></div>
+      <div class="battle-lanes">
+        <article class="ship-card ship-red-card" data-team="red">
+          <div class="ship-card-heading"><span class="team-emblem red-emblem">R</span><div><strong>HẢI TẶC ĐỎ</strong><small>HẠM ĐỘI ROGER</small></div><b class="member-count" id="members-red">0/11</b></div>
+          <div class="ship-art"><span class="wake wake-left"></span><img src="/assets/ship-red.png" alt="Tàu hải tặc đỏ" /></div>
+          <div class="ship-hp-line"><span>ĐỘ BỀN THÂN TÀU</span><b id="hp-label-red">20.000 / 20.000</b></div>
+          <div class="hp-track"><div class="hp-fill red-fill" id="hp-red" style="width:100%"></div><span class="hp-num" id="hpnum-red">20.000 / 20.000</span></div>
+          <div class="ship-meta"><span>⚔ <b id="damage-red">0</b> SÁT THƯƠNG</span><span>● SẴN SÀNG</span></div>
+        </article>
+        <article class="ship-card ship-gold-card" data-team="gold">
+          <div class="ship-card-heading"><span class="team-emblem gold-emblem">G</span><div><strong>HẢI TẶC VÀNG</strong><small>HẠM ĐỘI SUN</small></div><b class="member-count" id="members-gold">0/11</b></div>
+          <div class="ship-art"><span class="wake wake-mid"></span><img src="/assets/ship-yellow.png" alt="Tàu hải tặc vàng" /></div>
+          <div class="ship-hp-line"><span>ĐỘ BỀN THÂN TÀU</span><b id="hp-label-gold">20.000 / 20.000</b></div>
+          <div class="hp-track"><div class="hp-fill gold-fill" id="hp-gold" style="width:100%"></div><span class="hp-num" id="hpnum-gold">20.000 / 20.000</span></div>
+          <div class="ship-meta"><span>⚔ <b id="damage-gold">0</b> SÁT THƯƠNG</span><span>● SẴN SÀNG</span></div>
+        </article>
+        <article class="ship-card ship-pink-card" data-team="pink">
+          <div class="ship-card-heading"><span class="team-emblem pink-emblem">P</span><div><strong>HẢI TẶC HỒNG</strong><small>HẠM ĐỘI BIG MOM</small></div><b class="member-count" id="members-pink">0/11</b></div>
+          <div class="ship-art"><span class="wake wake-right"></span><img src="/assets/ship-pink.png" alt="Tàu hải tặc hồng" /></div>
+          <div class="ship-hp-line"><span>ĐỘ BỀN THÂN TÀU</span><b id="hp-label-pink">20.000 / 20.000</b></div>
+          <div class="hp-track"><div class="hp-fill pink-fill" id="hp-pink" style="width:100%"></div><span class="hp-num" id="hpnum-pink">20.000 / 20.000</span></div>
+          <div class="ship-meta"><span>⚔ <b id="damage-pink">0</b> SÁT THƯƠNG</span><span>● SẴN SÀNG</span></div>
+        </article>
+      </div>
+      <div class="stage-bottomline"><span>MAX HP <b>20.000</b> / TÀU</span><span>03 HẠM ĐỘI <b>·</b> 33 THUYỀN VIÊN TỐI ĐA</span><span>QUEST BANK <b>20 CÂU</b></span></div>
+    </section>
+
+    <section class="host-grid">
+      <article class="panel join-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">01 / THAM GIA TRẬN ĐẤU</span><h2>MỜI THUYỀN VIÊN</h2></div><span class="panel-icon">⌁</span></div>
+        <div class="qr-layout">
+          <div class="qr-frame"><div id="qrLoading" class="qr-loading">ĐANG TẠO<br>QR...</div><img id="roomQR" alt="Mã QR tham gia phòng" class="hidden" /></div>
+          <div class="join-details"><span class="muted-label">MÃ PHÒNG</span><strong class="join-code" id="roomCode">-----</strong><span class="muted-label">QUÉT QR HOẶC MỞ LIÊN KẾT</span><div class="link-copy-row"><span id="joinUrlText">Đang chuẩn bị liên kết...</span><button class="copy-btn" id="copyUrlBtn" title="Sao chép liên kết">⧉</button></div><div class="join-hint"><a id="printQrLink" href="/print-qr" target="_blank" style="color:#59d4dd">In mã QR ↗</a><br>Mỗi đội tối đa <b>11 người</b>. Người chơi chọn đội trên điện thoại sau khi quét QR.</div></div>
+        </div>
+        <div class="team-capacity-row"><div><span class="mini-dot red-dot"></span> ĐỎ <b id="capacity-red">0/11</b></div><div><span class="mini-dot gold-dot"></span> VÀNG <b id="capacity-gold">0/11</b></div><div><span class="mini-dot pink-dot"></span> HỒNG <b id="capacity-pink">0/11</b></div></div>
+      </article>
+
+      <article class="panel control-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">02 / ĐIỀU KHIỂN MÁY CHỦ</span><h2>TRUNG TÂM CHỈ HUY</h2></div><span class="panel-icon">⌘</span></div>
+        <div class="setting-row"><div><strong>Thời gian mỗi câu</strong><small>Đồng hồ và thanh tỷ lệ chí mạng</small></div><label class="select-wrap"><select id="timeLimit"><option value="15">15 giây</option><option value="20" selected>20 giây</option><option value="25">25 giây</option><option value="30">30 giây</option></select></label></div>
+        <div class="rule-mini-grid"><div><span>❤️</span><strong>20.000</strong><small>HP mỗi tàu</small></div><div><span>❓</span><strong>20</strong><small>Câu / người</small></div><div><span>⚡</span><strong>100%</strong><small>Crit ban đầu</small></div></div>
+        <div class="button-stack"><button class="primary-btn" id="startMatchBtn" disabled><span>⚔</span> BẮT ĐẦU TRẬN ĐẤU</button><button class="secondary-btn" id="endMatchBtn" disabled>KẾT THÚC TRẬN ĐẤU</button><button class="secondary-btn" id="resetRoomBtn" title="Xóa người chơi, mở lại mọi mã QR">LÀM MỚI PHÒNG</button></div>
+        <p class="control-note" id="controlNote">Đang tạo phòng. Người chơi có thể tham gia sau khi mã QR xuất hiện.</p>
+      </article>
+    </section>
+
+    <section class="panel simulation-lab">
+      <div class="panel-heading"><div><span class="panel-kicker">03 / KIỂM THỬ AN TOÀN</span><h2>BOT SIMULATION — PHÒNG GIẢ LẬP RIÊNG</h2></div><span class="panel-icon">⌁</span></div>
+      <p class="sim-description">Tạo bot trong một phòng thử nghiệm riêng để xem tàu chiến và luật chơi vận hành. Bot không nằm trong danh sách người thật, không dùng chung HP và không thể tác động đến trận đấu QR chính thức.</p>
+      <div class="sim-controls">
+        <label><span>SỐ BOT</span><select id="simCount"><option value="33" selected>33 bot · 11 mỗi đội</option><option value="50">50 bot · thử tải logic</option><option value="100">100 bot · thử tải logic</option></select></label>
+        <label><span>TỶ LỆ ĐÚNG</span><select id="simAccuracy"><option value="50">50%</option><option value="70" selected>70%</option><option value="90">90%</option></select></label>
+        <label><span>TỐC ĐỘ</span><select id="simSpeed"><option value="slow">Chậm · 8–12 giây</option><option value="normal" selected>Bình thường · 4–8 giây</option><option value="fast">Nhanh · 1–4 giây</option></select></label>
+        <button id="createSimulationBtn" class="secondary-btn sim-start-btn">TẠO PHÒNG BOT RIÊNG ↗</button>
+      </div>
+      <div id="simulationSummary" class="simulation-summary hidden">
+        <div class="sim-summary-top"><div><span class="muted-label">MÃ PHÒNG THỬ NGHIỆM</span><strong id="simRoomCode">-----</strong></div><span id="simStatusBadge" class="sim-status-badge">ĐANG CHẠY</span><div class="sim-progress-total"><b id="simAnsweredCount">0 / 660</b><small>LƯỢT ĐÃ TRẢ LỜI</small></div></div>
+        <div class="sim-team-bars"><div><span>ĐỎ</span><b id="simHp-red">20.000 HP</b><i><u id="simBar-red" style="width:100%"></u></i></div><div><span>VÀNG</span><b id="simHp-gold">20.000 HP</b><i><u id="simBar-gold" style="width:100%"></u></i></div><div><span>HỒNG</span><b id="simHp-pink">20.000 HP</b><i><u id="simBar-pink" style="width:100%"></u></i></div></div>
+        <div class="sim-footer"><span id="simProgressText">Đang khởi động bot...</span><button id="stopSimulationBtn" class="secondary-btn">DỪNG GIẢ LẬP</button></div>
+      </div>
+    </section>
+
+    <section class="panel roster-panel">
+      <div class="panel-heading"><div><span class="panel-kicker">03 / DANH SÁCH THUYỀN VIÊN</span><h2>HỒ SƠ HẠM ĐỘI <span id="totalPlayers" class="inline-count">0/33</span></h2></div><div class="connection-pill"><span class="live-dot"></span> ĐỒNG BỘ TRỰC TUYẾN</div></div>
+      <div class="roster-columns"><div class="roster-column"><div class="roster-title red-text">● HẠM ĐỘI ĐỎ <span id="rosterCount-red">0/11</span></div><div id="roster-red" class="roster-list empty-list">Chưa có thuyền viên</div></div><div class="roster-column"><div class="roster-title gold-text">● HẠM ĐỘI VÀNG <span id="rosterCount-gold">0/11</span></div><div id="roster-gold" class="roster-list empty-list">Chưa có thuyền viên</div></div><div class="roster-column"><div class="roster-title pink-text">● HẠM ĐỘI HỒNG <span id="rosterCount-pink">0/11</span></div><div id="roster-pink" class="roster-list empty-list">Chưa có thuyền viên</div></div></div>
+    </section>
+
+    <section class="panel feed-panel"><div class="panel-heading"><div><span class="panel-kicker">05 / NHẬT KÝ CHIẾN TRƯỜNG</span><h2>DIỄN BIẾN TRẬN ĐẤU</h2></div><span class="panel-icon">◷</span></div><div id="hostFeed" class="feed-list"><div class="feed-empty">Chưa có hoạt động. Nhật ký sẽ cập nhật khi thuyền viên tham gia và chiến đấu.</div></div></section>
+    <footer class="app-footer"><span>PIRATE WAR · CLASSROOM EDITION</span><span>BUILD 0.3.2 · HANDOFF READY</span></footer>
+  </main>
+
+  <main id="joinView" class="view player-shell hidden">
+    <section class="mobile-brand"><span class="brand-mark">☠</span><div><strong>PIRATE <i>WAR</i></strong><small>THAM GIA ĐẠI HẢI CHIẾN</small></div></section>
+    <div class="join-hero"><span class="eyebrow-line"></span><span>PHÒNG ĐẤU <b id="joinRoomCode">-----</b></span><h1>CHỌN HẠM ĐỘI</h1><p>Nhập tên hiển thị và chọn con tàu bạn muốn bảo vệ.</p></div>
+    <label class="field-label" for="playerName">TÊN THUYỀN VIÊN</label><input id="playerName" class="text-field" maxlength="22" placeholder="Nhập tên của bạn..." autocomplete="nickname" />
+    <div class="field-label team-select-title">CHỌN 1 TRONG 3 ĐỘI</div>
+    <div class="join-team-grid">
+      <button class="join-team-choice red-choice" data-team="red"><img src="/assets/ship-red.png" alt=""/><span><b>HẢI TẶC ĐỎ</b><small id="joinCount-red">0/11 THÀNH VIÊN</small></span><i>➜</i></button>
+      <button class="join-team-choice gold-choice" data-team="gold"><img src="/assets/ship-yellow.png" alt=""/><span><b>HẢI TẶC VÀNG</b><small id="joinCount-gold">0/11 THÀNH VIÊN</small></span><i>➜</i></button>
+      <button class="join-team-choice pink-choice" data-team="pink"><img src="/assets/ship-pink.png" alt=""/><span><b>HẢI TẶC HỒNG</b><small id="joinCount-pink">0/11 THÀNH VIÊN</small></span><i>➜</i></button>
+    </div>
+    <button class="primary-btn join-submit" id="joinSubmitBtn" disabled>GIA NHẬP HẠM ĐỘI <span>↗</span></button>
+    <div class="player-footer-note">Bằng cách tham gia, bạn đồng ý chơi công bằng và không chia sẻ đáp án trong khi trận đấu đang diễn ra.</div>
+    <div id="joinError" class="error-toast hidden"></div>
+  </main>
+
+  <main id="playerView" class="view player-shell player-game-shell hidden">
+    <div class="player-game-top"><div class="mobile-brand compact"><span class="brand-mark">☠</span><div><strong>PIRATE <i>WAR</i></strong><small id="playerTeamName">THUYỀN VIÊN</small></div></div><div class="player-progress"><span id="playerProgressText">CÂU 01 / 20</span><div class="progress-track"><div id="playerProgressBar"></div></div></div></div>
+    <section id="waitingCard" class="player-state-card"><div class="waiting-wheel">⚓</div><span class="eyebrow-line"></span><h2>ĐÃ LÊN TÀU!</h2><p>Bạn đã vào hạm đội. Hãy chờ thuyền trưởng bắt đầu trận đấu.</p><div class="waiting-team-tag" id="waitingTeamName">HẢI TẶC</div></section>
+    <section id="questionCard" class="question-card hidden">
+      <div class="question-meta-row"><span id="questionLevel" class="difficulty-tag">MỨC DỄ</span><span class="question-number" id="questionNumber">CÂU 01 / 20</span><span class="question-timer" id="questionTimer">20.0s</span></div>
+      <div class="crit-panel"><div class="crit-label-row"><span>⚡ TỶ LỆ CHÍ MẠNG</span><b id="critPercent">100%</b></div><div class="crit-track"><div id="critBar" class="crit-fill"></div><span class="crit-tick tick-25"></span><span class="crit-tick tick-50"></span><span class="crit-tick tick-75"></span></div><small>Mỗi giây chưa trả lời: giảm 5% tỷ lệ chí mạng · Sát thương chí mạng ×1,5</small></div>
+      <div class="question-prompt-row">
+        <h2 id="questionText">Đang tải câu hỏi...</h2>
+        <aside class="reward-preview" id="rewardPreview" aria-live="polite">
+          <span class="reward-preview-kicker">ĐÚNG SẼ NHẬN</span>
+          <strong id="rewardPreviewIcon">🎁</strong>
+          <b id="rewardPreviewName">Đang tải buff</b>
+          <small id="rewardPreviewMeta">Phần thưởng của câu này</small>
+        </aside>
+      </div>
+      <div id="answerGrid" class="answer-grid"><button class="answer-choice"><b>A</b><span>...</span></button><button class="answer-choice"><b>B</b><span>...</span></button><button class="answer-choice"><b>C</b><span>...</span></button><button class="answer-choice"><b>D</b><span>...</span></button></div>
+      <div id="answerResult" class="answer-result hidden"></div>
+    </section>
+    <section id="completeCard" class="player-state-card hidden"><div class="waiting-wheel">🏆</div><span class="eyebrow-line"></span><h2>HOÀN THÀNH 20 CÂU!</h2><p>Bạn đã hoàn thành phần thử thách tri thức. Hãy theo dõi màn hình lớn để biết kết quả hạm đội.</p><div class="waiting-team-tag" id="completeStats">ĐANG TỔNG KẾT</div></section>
+    <section class="player-ship-status"><div class="player-ship-mini"><span>⚓</span><div><small>HP HẠM ĐỘI CỦA BẠN</small><b id="ownHpText">20.000 / 20.000</b></div></div><div class="enemy-mini-row" id="enemyMiniRow"></div></section>
+    <div id="playerError" class="error-toast hidden"></div>
+    <div class="player-footer-note">Chạm một đáp án để gửi ngay · Hết giờ vẫn được trả lời nhưng tỷ lệ chí mạng là 0%.</div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/battle-arena.js"></script>
+  <script src="/victory.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
