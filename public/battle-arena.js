@@ -362,7 +362,7 @@
       ships[t] = { bx: 0, by: 0, x: 0, y: 0, size: 200, hp: 20000, maxHp: 20000, shown: 20000, chip: 20000, ph: i * 2.1, recoil: 0, flash: 0, hit: 0, burn: 0, heal: 0, sinking: 0, sunk: false, shakeT: 0 };
       const im = new Image(); im.src = IMG[t]; imgs[t] = im;
     });
-    bgImg.onload = layout; bgImg.src = '/assets/sea-bg.jpg';
+    bgImg.onload = layout; bgImg.src = '/sea-bg.jpg';
     resize(); window.addEventListener('resize', resize);
     if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
     requestAnimationFrame(frame);
