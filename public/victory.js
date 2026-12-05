@@ -1,9 +1,9 @@
 /* PIRATE WAR — Màn hình tổng kết đội thắng. API: PirateVictory.show(state, mountEl, {onNew}) · hide(reset) */
 (function () {
   const TEAM = {
-    red: { n: 'HẢI TẶC ĐỎ', c: '#ff6a5f', img: '/assets/ship-red.png' },
-    gold: { n: 'HẢI TẶC VÀNG', c: '#ffd166', img: '/assets/ship-yellow.png' },
-    pink: { n: 'HẢI TẶC HỒNG', c: '#ff8cc6', img: '/assets/ship-pink.png' }
+    red: { n: 'HẢI TẶC ĐỎ', c: '#ff6a5f', img: '/ship-red.png' },
+    gold: { n: 'HẢI TẶC VÀNG', c: '#ffd166', img: '/ship-yellow.png' },
+    pink: { n: 'HẢI TẶC HỒNG', c: '#ff8cc6', img: '/ship-pink.png' }
   };
   const fmt = n => Math.round(n || 0).toLocaleString('vi-VN');
   let root = null, reopen = null;
