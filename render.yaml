@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pirate-war
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ROOM_CODE
+        value: HAITAC          # mã phòng cố định (chỉ chữ/số). ĐỪNG đổi sau khi đã in QR
+      - key: PUBLIC_URL
+        sync: false            # https://<tên-dịch-vụ>.onrender.com (không có / ở cuối)
+      - key: HOST_KEY
+        sync: false            # BẮT BUỘC với QR dùng 1 lần: mật khẩu máy chủ, mở /?key=MẬT_KHẨU
+      - key: TICKET_SECRET
+        sync: false            # chuỗi bí mật sinh 33 mã QR. ĐỪNG đổi sau khi đã in QR

@@ -1,0 +1,20 @@
+{
+  "name": "pirate-war-classroom-game",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Cross-network classroom quiz battle with three pirate ships, area attacks and weapon VFX",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node self-test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
